@@ -2,6 +2,10 @@
 
 PM Internship 2.0 is an independent student internship portal prototype. It includes demo internship listings and student registration, login, and profile management. It is not an official government portal, and its internship listings are fictional examples.
 
+## Deployed website
+
+Try PM Internship 2.O online: [https://pm-internship-2-o-1.onrender.com/internships/](https://pm-internship-2-o-1.onrender.com/internships/)
+
 ## Prerequisites
 
 - Python 3.12
