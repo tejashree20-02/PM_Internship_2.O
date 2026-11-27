@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#102d4f">
+    <title>{% block title %}PM Internship 2.0{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='/css/style.css') }}">
+    {% block head %}{% endblock %}
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <div class="utility-bar">
+        <div class="container utility-inner">
+            <span class="utility-mark" aria-hidden="true">i</span>
+            <p>Prototype only. This is an independent student project, not an official government portal.</p>
+        </div>
+    </div>
+
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="wordmark" href="/" aria-label="PM Internship 2.0 home">
+                <span class="wordmark-symbol" aria-hidden="true">PM</span>
+                <span>PM Internship <strong>2.0</strong></span>
+            </a>
+            <nav class="main-nav" aria-label="Main navigation">
+                <a class="nav-link{% if request.url.path == '/' %} is-current{% endif %}" href="/"{% if request.url.path == '/' %} aria-current="page"{% endif %}>Home</a>
+                <a class="nav-link{% if request.url.path == '/internships' %} is-current{% endif %}" href="/internships"{% if request.url.path == '/internships' %} aria-current="page"{% endif %}>Find Internships</a>
+                <a class="nav-link{% if request.url.path == '/skill-gap-learning' %} is-current{% endif %}" href="/skill-gap-learning"{% if request.url.path == '/skill-gap-learning' %} aria-current="page"{% endif %}>Skill Gap Learning</a>
+                <a class="nav-link{% if request.url.path == '/about' %} is-current{% endif %}" href="/about"{% if request.url.path == '/about' %} aria-current="page"{% endif %}>About</a>
+                {% if student %}
+                    <a class="nav-link{% if request.url.path == '/dashboard' %} is-current{% endif %}" href="/dashboard">Dashboard</a>
+                    <a class="nav-link{% if request.url.path == '/recommendations' %} is-current{% endif %}" href="/recommendations">Recommendations</a>
+                    <form class="nav-logout" action="/logout" method="post">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                        <button class="nav-link nav-button" type="submit">Log out</button>
+                    </form>
+                {% else %}
+                    <a class="nav-link{% if request.url.path == '/login' %} is-current{% endif %}" href="/login">Log in</a>
+                    <a class="nav-link nav-register" href="/register">Create account</a>
+                {% endif %}
+            </nav>
+        </div>
+    </header>
+
+    {% if flash_message %}
+        <div class="container flash-message flash-{{ flash_type }}" role="status">{{ flash_message }}</div>
+    {% endif %}
+
+    <main id="main-content">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer" id="about">
+        <div class="container footer-main">
+            <div class="footer-brand">
+                <a class="wordmark wordmark-footer" href="/">
+                    <span class="wordmark-symbol" aria-hidden="true">PM</span>
+                    <span>PM Internship <strong>2.0</strong></span>
+                </a>
+                <p>An independent prototype designed to help students explore their next opportunity.</p>
+            </div>
+            <div class="footer-links">
+                <h2>Explore</h2>
+                <a href="#internships">Find Internships</a>
+                <a href="/skill-gap-learning">Skill Gap Learning</a>
+                <a href="#how-it-works">How it works</a>
+            </div>
+            <div class="footer-note">
+                <span class="eyebrow">A prototype, not an official service</span>
+                <p>Demo listings are fictional. Imported listings link to their source where available. Application status is checked conservatively; confirm current availability with the original source.</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container footer-bottom-inner">
+                <span>PM Internship 2.0</span>
+                <span>Independent student project</span>
+            </div>
+        </div>
+    </footer>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+
+{% block title %}Internship recommendations | PM Internship 2.0{% endblock %}
+
+{% block content %}
+    <section class="listing-hero" aria-labelledby="recommendations-title">
+        <div class="container">
+            <p class="eyebrow"><span class="eyebrow-rule"></span> Student dashboard</p>
+            <h1 id="recommendations-title">Internship recommendations</h1>
+            <p>Match scores use available profile information and exclude missing dimensions. Eligibility uses only configured internship-specific requirements; this is not an official PM Internship Scheme eligibility check. Demo listings are fictional. Check original sources for availability.</p>
+        </div>
+    </section>
+
+    <section class="section recommendation-section" aria-label="Ranked internship recommendations">
+        <div class="container recommendation-list">
+            {% for item in recommendations %}
+                <article class="recommendation-item">
+                    <div class="recommendation-topline">
+                        <span class="demo-label">{{ "Demo opportunity" if item.internship.is_demo else "Imported listing" }}</span>
+                        <span class="recommendation-score">{% if item.score is not none %}{{ item.score }}<small>/100 match</small>{% else %}<small>Not enough profile data to score</small>{% endif %}<small class="recommendation-score-note">Rule-based estimate; not a guarantee of eligibility or selection.</small></span>
+                    </div>
+                    <h2>{{ item.internship.title }}</h2>
+                    <p class="recommendation-organization">{{ item.internship.organization }} · {{ item.internship.location }} · {{ item.internship.sector }}</p>
+                    <p class="listing-status-note listing-status-{{ item.internship.application_status }}">
+                        <strong>Application status:</strong>
+                        {% if item.internship.application_status == "open" %}
+                            <span class="application-status-value status-open">Open</span>
+                        {% elif item.internship.application_status == "closed" %}
+                            <span class="application-status-value status-closed">Closed</span>
+                        {% else %}
+                            <span class="application-status-value status-uncertain">Availability uncertain</span>
+                        {% endif %}
+                    </p>
+                    {% if item.internship.last_checked_at %}
+                        <p class="listing-source-note">
+                            <strong>Last status check:</strong>
+                            <time datetime="{{ item.internship.last_checked_at.isoformat() }}">{{ item.internship.last_checked_at.date().isoformat() }}</time>
+                            {% if item.internship.status_reason %}<span> — {{ item.internship.status_reason }}</span>{% endif %}
+                        </p>
+                    {% endif %}
+                    {% if not item.internship.is_demo %}
+                        {% if item.internship.verified_at %}
+                            <p class="listing-source-note">Source last verified: <time datetime="{{ item.internship.verified_at.isoformat() }}">{{ item.internship.verified_at.isoformat() }}</time></p>
+                        {% endif %}
+                    {% endif %}
+                    <p class="recommendation-eligibility eligibility-{{ item.eligibility }}"><strong>Eligibility:</strong> {{ "Needs confirmation" if item.eligibility == "unknown" else item.eligibility|capitalize }}. {{ item.eligibility_reason }}</p>
+
+                    {% set skill_matches = item.dimension_match_details.get("skills", []) %}
+                    {% set interest_matches = item.dimension_match_details.get("interests", []) %}
+                    <section class="recommendation-explanation" aria-label="Why this match">
+                        <h3>Why this match?</h3>
+                        {% if skill_matches %}
+                            <p class="recommendation-detail"><strong>Skills</strong></p>
+                            <ul class="recommendation-match-list" aria-label="Skill matches">
+                                {% for match in skill_matches %}
+                                    <li>
+                                        Your skill: <strong>{{ match.profile_term }}</strong>
+                                        <span aria-hidden="true">→</span>
+                                        Internship mentions: <strong>{{ match.internship_term }}</strong>
+                                        {% if match.reason.startswith("direct") %}
+                                            <span>(direct match)</span>
+                                        {% else %}
+                                            <span>(curated synonym; does not confirm the listed skill)</span>
+                                        {% endif %}
+                                        <span class="recommendation-source-label source-{{ match.source|lower }}">{{ match.source }}</span>
+                                    </li>
+                                {% endfor %}
+                            </ul>
+                        {% endif %}
+                        {% if interest_matches %}
+                            <p class="recommendation-detail"><strong>Interests</strong></p>
+                            <ul class="recommendation-match-list" aria-label="Interest matches">
+                                {% for match in interest_matches %}
+                                    <li>
+                                        Your interest: <strong>{{ match.profile_term }}</strong>
+                                        <span aria-hidden="true">→</span>
+                                        Internship mentions: <strong>{{ match.internship_term }}</strong>
+                                        {% if match.reason.startswith("direct") %}
+                                            <span>(direct match)</span>
+                                        {% else %}
+                                            <span>(curated synonym)</span>
+                                        {% endif %}
+                                        <span class="recommendation-source-label source-{{ match.source|lower }}">{{ match.source }}</span>
+                                    </li>
+                                {% endfor %}
+                            </ul>
+                        {% endif %}
+                        {% if not skill_matches and not interest_matches %}
+                            <p class="recommendation-detail">No direct matches found in the available profile data.</p>
+                        {% endif %}
+                    </section>
+
+                    {% if item.matching_skills %}
+                        <p class="recommendation-detail"><strong>Skills you match:</strong> {{ item.matching_skills|join(", ") }}</p>
+                    {% endif %}
+                    <section class="recommendation-skill-development" aria-label="Skills to develop for this internship">
+                        <h3>Skills to develop for this internship</h3>
+                        {% if item.skill_gap_status == "insufficient" %}
+                            <p class="recommendation-skill-gap-message">Not enough student or internship skill information to identify gaps.</p>
+                        {% elif item.skill_gaps %}
+                            <ul class="recommendation-skill-chips" aria-label="Missing skills for this internship">
+                                {% for skill in item.skill_gaps %}
+                                    <li>{{ skill }}</li>
+                                {% endfor %}
+                            </ul>
+                            <a class="recommendation-skill-learning-link" href="/skill-gap-learning">Explore these skills in Skill Gap Learning</a>
+                        {% else %}
+                            <p class="recommendation-skill-gap-message">No identified skill gaps for this internship.</p>
+                        {% endif %}
+                    </section>
+                    {% for dimension, matches in item.dimension_matches.items() %}
+                        {% if dimension != "skills" and matches %}
+                            <p class="recommendation-detail"><strong>{{ dimension|replace("_", " ")|capitalize }} overlap:</strong> {{ matches|join(", ") }}</p>
+                        {% endif %}
+                    {% endfor %}
+                    {% if not item.internship.is_demo and item.internship.source_url %}
+                        <a class="button button-outline" href="{{ item.internship.source_url }}" target="_blank" rel="noopener noreferrer">View listing <span aria-hidden="true">&#8599;</span></a>
+                    {% endif %}
+                </article>
+            {% else %}
+                <div class="empty-results">
+                    <h2>No demo internships are available yet.</h2>
+                    <p>Browse current sample listings instead.</p>
+                    <a class="button button-outline" href="/internships">View internships</a>
+                </div>
+            {% endfor %}
+        </div>
+    </section>
+{% endblock %}

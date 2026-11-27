@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block title %}PM Internship 2.0 | Explore your next step{% endblock %}
+
+{% block content %}
+    <section class="hero" aria-labelledby="hero-title">
+        <div class="container hero-layout">
+            <div class="hero-copy">
+                <p class="eyebrow"><span class="eyebrow-rule"></span> Your next chapter starts here</p>
+                <h1 id="hero-title">Find an Internship That Fits Your Future</h1>
+                <p class="hero-description">Explore pathways, build experience, and take a confident first step toward the work you want to do.</p>
+                <form class="search-form" role="search" aria-label="Search internship demonstrations" action="/internships" method="get">
+                    <label class="visually-hidden" for="keyword">Search by role, skill, or sector</label>
+                    <span class="search-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" focusable="false"><circle cx="10.8" cy="10.8" r="6.3"></circle><path d="m15.5 15.5 4.3 4.3"></path></svg>
+                    </span>
+                    <input id="keyword" name="keyword" type="search" placeholder="Role, skill, or sector" autocomplete="off">
+                    <button class="button button-primary" type="submit">Search</button>
+                </form>
+                <p class="search-note">Search demo and imported listings by role, organization, place, sector, or skill. Check original sources for current availability.</p>
+                <a class="text-link hero-link" href="#internships">Explore demo opportunities <span aria-hidden="true">&#8595;</span></a>
+            </div>
+            <aside class="hero-aside" aria-label="Portal preview notice">
+                <div class="aside-index">01 <span>/</span> EXPLORE</div>
+                <div class="aside-divider"></div>
+                <p class="aside-heading">A clearer path from learning to doing.</p>
+                <p class="aside-copy">Start with a field that interests you. The opportunities shown below are sample content for this prototype.</p>
+                <div class="aside-bottom"><span class="status-dot"></span> Student portal preview</div>
+            </aside>
+        </div>
+    </section>
+
+    <section class="section internships-section" id="internships" aria-labelledby="internships-title">
+        <div class="container">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow"><span class="eyebrow-rule"></span> A place to begin</p>
+                    <h2 id="internships-title">Explore opportunities</h2>
+                </div>
+                <p class="section-intro">Demo opportunities are fictional. Imported listing availability is not tracked here; check its original source.</p>
+            </div>
+
+            <div class="internship-grid">
+                {% for internship in internships %}
+                    {% include "partials/internship_card.html" %}
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <section class="section steps-section" id="how-it-works" aria-labelledby="steps-title">
+        <div class="container steps-layout">
+            <div class="steps-heading">
+                <p class="eyebrow"><span class="eyebrow-rule"></span> Simple by design</p>
+                <h2 id="steps-title">A first step, made clearer.</h2>
+                <p>Finding the right direction can start with three small steps.</p>
+            </div>
+            <ol class="steps-list">
+                <li class="step-item">
+                    <span class="step-number">01</span>
+                    <div><h3>Explore</h3><p>Browse fields and sample opportunities that spark your interest.</p></div>
+                </li>
+                <li class="step-item">
+                    <span class="step-number">02</span>
+                    <div><h3>Learn</h3><p>Understand what different roles can involve and where they may lead.</p></div>
+                </li>
+                <li class="step-item">
+                    <span class="step-number">03</span>
+                    <div><h3>Get ready</h3><p>Build your confidence and prepare for the next opportunity.</p></div>
+                </li>
+            </ol>
+        </div>
+    </section>
+
+{% endblock %}

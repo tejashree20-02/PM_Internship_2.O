@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block title %}Find Internships | PM Internship 2.0{% endblock %}
+
+{% block content %}
+    <section class="listing-hero" aria-labelledby="listing-title">
+        <div class="container">
+            <p class="eyebrow"><span class="eyebrow-rule"></span> Internship listings</p>
+            <h1 id="listing-title">Explore internships</h1>
+            <p>Search by role, organization, location, sector, or required skill. Demo records are fictional. Each listing shows its recorded application status; confirm current availability with the original source.</p>
+
+            <form class="listing-filter-form" action="/internships" method="get" role="search">
+                <div class="filter-field filter-keyword">
+                    <label for="listing-keyword">Keyword</label>
+                    <input id="listing-keyword" name="keyword" type="search" value="{{ keyword }}" placeholder="Role, skill, or organization">
+                </div>
+                <div class="filter-field">
+                    <label for="sector-filter">Sector</label>
+                    <select id="sector-filter" name="sector">
+                        <option value="">All sectors</option>
+                        {% for option in sectors %}
+                            <option value="{{ option }}"{% if selected_sector == option %} selected{% endif %}>{{ option }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="filter-field">
+                    <label for="location-filter">Location</label>
+                    <select id="location-filter" name="location">
+                        <option value="">All locations</option>
+                        {% for option in locations %}
+                            <option value="{{ option }}"{% if selected_location == option %} selected{% endif %}>{{ option }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="filter-actions">
+                    <button class="button button-primary" type="submit">Search listings</button>
+                    <a class="clear-search" href="/internships">Clear</a>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <section class="section internships-section listing-results" id="internships" aria-labelledby="results-title">
+        <div class="container">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow"><span class="eyebrow-rule"></span> Search results</p>
+                    <h2 id="results-title">{{ internships|length }} {{ "listing" if internships|length == 1 else "listings" }}</h2>
+                </div>
+                <p class="section-intro">Imported listings include their source and verification date where available. Always check the source for current application availability.</p>
+            </div>
+
+            {% if internships %}
+                <div class="internship-grid">
+                    {% for internship in internships %}
+                        {% set show_details = true %}
+                        {% include "partials/internship_card.html" %}
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="empty-results">
+                    <h3>No listings match those filters.</h3>
+                    <p>Try a broader keyword or clear your filters to see all listings.</p>
+                    <a class="button button-outline" href="/internships">Clear search and show all listings</a>
+                </div>
+            {% endif %}
+        </div>
+    </section>
+{% endblock %}

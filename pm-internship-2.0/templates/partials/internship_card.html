@@ -1,0 +1,43 @@
+<article class="internship-card">
+    <div class="card-topline">
+        <span class="demo-label">{{ "Demo opportunity" if internship.is_demo else "Imported listing" }}</span>
+        <span class="card-number">{{ "%02d"|format(internship.id) }}</span>
+    </div>
+    <p class="card-sector">{{ internship.sector }}</p>
+    <h3>{{ internship.title }}</h3>
+    <p class="organization">{{ internship.organization }}</p>
+    <div class="card-location"><span class="location-mark" aria-hidden="true">&#9678;</span> {{ internship.location }}</div>
+    <p class="listing-status-note listing-status-{{ internship.application_status }}">
+        <strong>Application status:</strong>
+        {% if internship.application_status == "open" %}
+            <span class="application-status-value status-open">Open</span>
+        {% elif internship.application_status == "closed" %}
+            <span class="application-status-value status-closed">Closed</span>
+        {% else %}
+            <span class="application-status-value status-uncertain">Availability uncertain</span>
+        {% endif %}
+    </p>
+    {% if internship.last_checked_at %}
+        <p class="listing-source-note">
+            <strong>Last status check:</strong>
+            <time datetime="{{ internship.last_checked_at.isoformat() }}">{{ internship.last_checked_at.date().isoformat() }}</time>
+            {% if internship.status_reason %}<span> — {{ internship.status_reason }}</span>{% endif %}
+        </p>
+    {% endif %}
+    {% if show_details|default(false) %}
+        <p class="card-description">{{ internship.description }}</p>
+        {% if internship.required_skills %}
+            <p class="card-skills"><strong>{{ "Sample skills" if internship.is_demo else "Listed skills" }}:</strong> {{ internship.required_skills }}</p>
+        {% endif %}
+    {% endif %}
+    {% if not internship.is_demo %}
+        {% if internship.verified_at %}
+            <p class="listing-source-note">Source last verified: <time datetime="{{ internship.verified_at.isoformat() }}">{{ internship.verified_at.isoformat() }}</time></p>
+        {% endif %}
+    {% endif %}
+    {% if not internship.is_demo and internship.source_url %}
+        <a class="button button-outline" href="{{ internship.source_url }}" target="_blank" rel="noopener noreferrer">View listing <span aria-hidden="true">&#8599;</span></a>
+    {% else %}
+        <a class="button button-outline" href="/internships?keyword={{ internship.title|urlencode }}">View listing <span aria-hidden="true">&#8594;</span></a>
+    {% endif %}
+</article>

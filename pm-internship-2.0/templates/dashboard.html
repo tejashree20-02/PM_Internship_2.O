@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block title %}Student dashboard | PM Internship 2.0{% endblock %}
+
+{% block content %}
+    <section class="account-section dashboard-section" aria-labelledby="dashboard-title">
+        <div class="dashboard-panel">
+            <div class="dashboard-heading">
+                <div>
+                    <p class="eyebrow"><span class="eyebrow-rule"></span> Student dashboard</p>
+                    <h1 id="dashboard-title">Your profile</h1>
+                    <p class="account-intro">Your details are saved to this prototype's local database.</p>
+                </div>
+                <a class="button button-outline" href="/profile/edit">Edit profile</a>
+            </div>
+            <dl class="profile-details">
+                <div><dt>Full name</dt><dd>{{ student.full_name }}</dd></div>
+                <div><dt>Email address</dt><dd>{{ student.email }}</dd></div>
+                <div><dt>Education and qualification</dt><dd>{{ student.education_qualification or 'Not added yet' }}</dd></div>
+                <div><dt>Graduation year</dt><dd>{{ student.graduation_year or 'Not added yet' }}</dd></div>
+                <div><dt>Skills</dt><dd>{{ student.skills or 'Not added yet' }}</dd></div>
+                <div><dt>Career interests</dt><dd>{{ student.career_interests or 'Not added yet' }}</dd></div>
+                <div><dt>Preferred location</dt><dd>{{ student.preferred_location or 'Not added yet' }}</dd></div>
+            </dl>
+            <section class="resume-panel" aria-labelledby="resume-title">
+                <div>
+                    <p class="eyebrow"><span class="eyebrow-rule"></span> Private document</p>
+                    <h2 id="resume-title">Resume upload</h2>
+                    <p class="resume-help">Upload a PDF resume up to {{ resume_max_size_mb }} MB. It is stored privately and processed automatically.</p>
+                </div>
+                {% if upload_error %}<p class="form-message form-error" role="alert">{{ upload_error }}</p>{% endif %}
+                <form class="resume-upload-form" action="/resume/upload" method="post" enctype="multipart/form-data">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                    <label for="resume-file">Choose a PDF file</label>
+                    <input id="resume-file" name="resume_file" type="file" accept=".pdf,application/pdf" required>
+                    <button class="button button-primary" type="submit">Upload resume</button>
+                </form>
+                {% if resumes %}
+                    <ul class="resume-list" aria-label="Your uploaded resumes">
+                        {% for resume in resumes %}
+                            <li>
+                                <span>{{ resume.original_filename }} <small>{{ (resume.size_bytes / 1024)|round|int }} KB</small></span>
+                                <div class="resume-actions">
+                                    <a href="/resume/{{ resume.id }}/download">Download PDF</a>
+                                </div>
+                                <p class="extraction-status" role="status" data-resume-status-id="{{ resume.id }}" data-status="{{ resume.extraction_status }}">{{ resume.extraction_message or 'Resume uploaded and processing.' }}</p>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <p class="resume-empty">No resume uploaded yet.</p>
+                {% endif %}
+            </section>
+            <p class="prototype-note">Profile information is stored locally for this prototype. Do not use sensitive personal information.</p>
+        </div>
+    </section>
+{% endblock %}
+
+{% block scripts %}
+    <script src="{{ url_for('static', path='/js/resume-status.js') }}" defer></script>
+{% endblock %}

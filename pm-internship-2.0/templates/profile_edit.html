@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}Edit profile | PM Internship 2.0{% endblock %}
+
+{% block head %}<meta name="profile-current-year" content="{{ current_year }}">{% endblock %}
+
+{% block content %}
+    <section class="account-section" aria-labelledby="account-title">
+        <div class="account-panel profile-edit-panel">
+            <p class="eyebrow"><span class="eyebrow-rule"></span> Student profile</p>
+            <h1 id="account-title">Edit your profile</h1>
+            <p class="account-intro">Add details to help keep your student profile up to date.</p>
+            {% if error_message %}<p class="form-message form-error" role="alert">{{ error_message }}</p>{% endif %}
+            <form class="account-form profile-form" action="/profile/edit" method="post">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                <div class="form-field">
+                    <label for="full-name">Full name</label>
+                    <input id="full-name" name="full_name" type="text" maxlength="120" autocomplete="name" required value="{{ (form_values.full_name if form_values else student.full_name) }}">
+                </div>
+                <div class="form-field">
+                    <label for="education">Education and qualification</label>
+                    <input id="education" name="education_qualification" type="text" maxlength="200" required value="{{ (form_values.education_qualification if form_values else student.education_qualification) or '' }}">
+                </div>
+                <div class="form-field">
+                    <label for="graduation-year">Graduation year</label>
+                    <input id="graduation-year" name="graduation_year" type="number" min="1950" max="{{ current_year + 10 }}" inputmode="numeric" required value="{{ form_values.graduation_year if form_values else student.graduation_year or '' }}">
+                </div>
+                <div class="form-field">
+                    <label for="skills">Skills</label>
+                    <textarea id="skills" name="skills" maxlength="1000" rows="3" required>{{ (form_values.skills if form_values else student.skills) or '' }}</textarea>
+                </div>
+                <div class="form-field">
+                    <label for="career-interests">Career interests</label>
+                    <textarea id="career-interests" name="career_interests" maxlength="1000" rows="3" required>{{ (form_values.career_interests if form_values else student.career_interests) or '' }}</textarea>
+                </div>
+                <div class="form-field">
+                    <label for="preferred-location">Preferred location</label>
+                    <input id="preferred-location" name="preferred_location" type="text" maxlength="120" required value="{{ (form_values.preferred_location if form_values else student.preferred_location) or '' }}">
+                </div>
+                <div class="form-actions">
+                    <button class="button button-primary" type="submit">Save profile</button>
+                    <a class="button button-outline" href="/dashboard">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </section>
+{% endblock %}

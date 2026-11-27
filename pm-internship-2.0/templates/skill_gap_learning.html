@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+
+{% block title %}Skill Gap Learning | PM Internship 2.0{% endblock %}
+
+{% block content %}
+    <section class="section learning-section" id="skill-gap-learning" aria-labelledby="learning-title">
+        <div class="container">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow"><span class="eyebrow-rule"></span> Keep building</p>
+                    <h1 id="learning-title">Skill Gap Learning</h1>
+                </div>
+                <p class="section-intro">Explore curated courses and tutorials from trusted providers. Course fees and certificates can vary; check the provider for details.</p>
+            </div>
+
+            <form class="learning-search-form" role="search" aria-label="Search learning resources" action="/skill-gap-learning" method="get">
+                <label for="learning-skill">What skill would you like to improve?</label>
+                <div class="learning-search-controls">
+                    <input id="learning-skill" name="skill" type="search" maxlength="100" value="{{ skill_query }}" placeholder="Try Python, SQL, Excel, or machine learning" aria-describedby="learning-search-help">
+                    <button class="button button-primary" type="submit">Search</button>
+                </div>
+                <p id="learning-search-help">Enter a skill and press Search or Enter. You can also paste a skill name.</p>
+            </form>
+
+            {% if skill_query %}
+                <div class="learning-results" aria-live="polite">
+                    <h2>Learning resources for “{{ skill_query }}”</h2>
+                    {% if learning_resources %}
+                        <div class="learning-resource-grid">
+                            {% for resource in learning_resources %}
+                                <article class="learning-resource-card">
+                                    <p class="learning-resource-skill">{{ resource.skill }} - {{ resource.match_type|capitalize }} match</p>
+                                    <h3>{{ resource.title }}</h3>
+                                    <p class="learning-resource-provider">{{ resource.provider }}</p>
+                                    <dl class="learning-resource-details">
+                                        <div>
+                                            <dt>Course access</dt>
+                                            <dd>{{ resource.cost }}</dd>
+                                        </div>
+                                        <div>
+                                            <dt>Certificate</dt>
+                                            <dd>{{ resource.certificate }}</dd>
+                                        </div>
+                                        <div>
+                                            <dt>Level</dt>
+                                            <dd>{{ resource.level }}</dd>
+                                        </div>
+                                        <div>
+                                            <dt>Resource type</dt>
+                                            <dd>{{ resource.resource_type|replace("_", " ")|capitalize }}</dd>
+                                        </div>
+                                        <div>
+                                            <dt>Catalogue source</dt>
+                                            <dd>{{ resource.source_type|capitalize }}</dd>
+                                        </div>
+                                        <div>
+                                            <dt>Verification</dt>
+                                            <dd>{{ resource.verification_status|capitalize }}</dd>
+                                        </div>
+                                    </dl>
+                                    <p class="learning-resource-url">
+                                        <strong>Direct resource URL:</strong>
+                                        <a href="{{ resource.url }}" target="_blank" rel="noopener noreferrer">{{ resource.url }}</a>
+                                    </p>
+                                    <div class="learning-resource-outcomes">
+                                        <h4>Main learning outcomes</h4>
+                                        <ul>
+                                            {% for outcome in resource.outcomes %}
+                                                <li>{{ outcome }}</li>
+                                            {% endfor %}
+                                        </ul>
+                                    </div>
+                                    <a class="button button-outline learning-resource-link" href="{{ resource.url }}" target="_blank" rel="noopener noreferrer">View course</a>
+                                </article>
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        <div class="learning-empty" role="status">
+                            <h3>No resources found</h3>
+                            <p>We don't have a curated resource for “{{ skill_query }}” yet. Try another skill such as Python, SQL, Excel, data visualization, or machine learning.</p>
+                        </div>
+                    {% endif %}
+                </div>
+            {% else %}
+                <div class="learning-empty" role="status">
+                    <h2>Start with a skill you want to build</h2>
+                    <p>Search for Python, SQL, Excel, data visualization, machine learning, Git, and more.</p>
+                </div>
+            {% endif %}
+        </div>
+    </section>
+{% endblock %}

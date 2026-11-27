@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+
+{% block title %}About | PM Internship 2.0{% endblock %}
+
+{% block content %}
+    <section class="listing-hero about-hero" aria-labelledby="about-title">
+        <div class="container">
+            <p class="eyebrow"><span class="eyebrow-rule"></span> About the project</p>
+            <h1 id="about-title">A clearer first step toward work experience.</h1>
+            <p>PM Internship 2.0 is an independent academic prototype exploring how students can discover opportunities, understand their fit, and prepare for the next step.</p>
+            <p class="about-disclaimer">This is not an official government portal. Internship listings are fictional demonstrations or imported references, not verified or guaranteed openings.</p>
+        </div>
+    </section>
+
+    <section class="section about-section" aria-labelledby="problem-title">
+        <div class="container about-two-column">
+            <div>
+                <p class="eyebrow"><span class="eyebrow-rule"></span> The problem</p>
+                <h2 id="problem-title">Finding a useful opportunity can take more work than applying.</h2>
+            </div>
+            <p class="about-copy">Students often search across disconnected sources, interpret unfamiliar role requirements, and struggle to connect coursework and experience with possible career paths. This prototype brings those early exploration steps into one place.</p>
+        </div>
+    </section>
+
+    <section class="section about-solution" aria-labelledby="solution-title">
+        <div class="container">
+            <div class="about-section-heading">
+                <p class="eyebrow"><span class="eyebrow-rule"></span> Proposed solution</p>
+                <h2 id="solution-title">Explore, understand, and prepare.</h2>
+                <p>PM Internship 2.0 connects a student profile and private resume processing with explainable matching and curated learning links, while keeping uncertain information explicit.</p>
+            </div>
+            <div class="about-feature-grid" aria-label="Key platform features">
+                <article class="about-feature">
+                    <span class="about-feature-number">01</span>
+                    <h3>Internship discovery</h3>
+                    <p>Browse and search sample listings by keyword, sector, or location. Source status checks use explicit evidence and can remain uncertain.</p>
+                </article>
+                <article class="about-feature">
+                    <span class="about-feature-number">02</span>
+                    <h3>Student profile</h3>
+                    <p>Keep education, graduation year, skills, interests, and location preferences in a private account profile.</p>
+                </article>
+                <article class="about-feature">
+                    <span class="about-feature-number">03</span>
+                    <h3>Private resume processing</h3>
+                    <p>PDF text extraction runs automatically. Scanned pages may use PyMuPDF rendering and Tesseract OCR when the system engine and language data are installed. Extracted content stays internal.</p>
+                </article>
+                <article class="about-feature">
+                    <span class="about-feature-number">04</span>
+                    <h3>Explainable recommendations</h3>
+                    <p>Deterministic Python rules compare available profile and structured resume information with listing text. Scores show evidence and gaps; they are not machine learning or selection predictions.</p>
+                </article>
+                <article class="about-feature">
+                    <span class="about-feature-number">05</span>
+                    <h3>Skill-gap learning</h3>
+                    <p>Search a small curated catalog of learning resources to explore skills related to a role or interest.</p>
+                </article>
+                <article class="about-feature">
+                    <span class="about-feature-number">06</span>
+                    <h3>Application status checks</h3>
+                    <p>For listings with a source URL, a conservative checker looks for explicit open or closed wording and deadlines. Unclear or unreachable pages remain uncertain.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="section about-section" aria-labelledby="workflow-title">
+        <div class="container about-two-column">
+            <div>
+                <p class="eyebrow"><span class="eyebrow-rule"></span> How it works</p>
+                <h2 id="workflow-title">A simple path through the prototype.</h2>
+            </div>
+            <ol class="about-workflow">
+                <li><strong>Build a profile.</strong> Add the education and interests you choose to share.</li>
+                <li><strong>Explore listings.</strong> Search sample opportunities and review any configured requirements.</li>
+                <li><strong>Prepare for a fit.</strong> Review private resume processing status, deterministic match explanations, and curated learning links.</li>
+            </ol>
+        </div>
+    </section>
+
+    <section class="section about-technology" aria-labelledby="technology-title">
+        <div class="container about-technology-inner">
+            <div>
+                <p class="eyebrow"><span class="eyebrow-rule"></span> Technology</p>
+                <h2 id="technology-title">Built with a small, inspectable stack.</h2>
+            </div>
+            <p class="about-copy">Python 3, FastAPI, SQLAlchemy, and SQLite power the application and data layer. Jinja2 renders HTML templates, with plain CSS and minimal JavaScript for the interface. PyMuPDF extracts PDF text; pytesseract and Pillow support OCR image handling when the separate Tesseract executable and language data are installed. Recommendation ranking and status checking use deterministic Python rules.</p>
+        </div>
+    </section>
+
+    <section class="about-academic-note" aria-label="Academic prototype disclaimer">
+        <div class="container">
+            <strong>Academic prototype disclaimer</strong>
+            <p>This project is for academic demonstration. It is not affiliated with or endorsed by the Government of India or any official internship scheme. Listings, organizations, status results, matching scores, and learning suggestions may be fictional, incomplete, or outdated. Confirm details with original sources; no eligibility, placement, or selection outcome is guaranteed. The system does not use Gemini or machine-learning models.</p>
+        </div>
+    </section>
+{% endblock %}

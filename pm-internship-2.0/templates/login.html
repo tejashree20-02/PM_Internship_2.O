@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}Log in | PM Internship 2.0{% endblock %}
+
+{% block content %}
+    <section class="account-section" aria-labelledby="account-title">
+        <div class="account-panel account-panel-compact">
+            <p class="eyebrow"><span class="eyebrow-rule"></span> Student account</p>
+            <h1 id="account-title">Welcome back</h1>
+            <p class="account-intro">Log in to view and update your profile.</p>
+            {% if error_message %}<p class="form-message form-error" role="alert">{{ error_message }}</p>{% endif %}
+            <form class="account-form" action="/login" method="post">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                <div class="form-field">
+                    <label for="email">Email address</label>
+                    <input id="email" name="email" type="email" maxlength="254" autocomplete="email" required value="{{ form_values.email if form_values else '' }}">
+                </div>
+                <div class="form-field">
+                    <label for="password">Password</label>
+                    <input id="password" name="password" type="password" maxlength="128" autocomplete="current-password" required>
+                </div>
+                <button class="button button-primary account-submit" type="submit">Log in</button>
+            </form>
+            <p class="account-switch">New to the portal? <a href="/register">Create an account</a></p>
+        </div>
+    </section>
+{% endblock %}
